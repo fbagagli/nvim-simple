@@ -6,9 +6,9 @@ return {
     "--clang-tidy",
     "--header-insertion=iwyu",
     "--completion-style=detailed",
-    "--function-arg-placeholders",
+    "--function-arg-placeholders=1",
     "--fallback-style=llvm",
-    "-j=4", -- Adjust based on your available CPU cores
+    "-j=4",
   },
   filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto" },
   root_markers = {
@@ -20,9 +20,4 @@ return {
     "configure.ac",
     ".git"
   },
-  capabilities = {
-    -- Offset encoding is often required by clangd to avoid conflicts with 
-    -- other tools sharing the buffer in Neovim
-    offsetEncoding = { "utf-16" }
-  }
 }
