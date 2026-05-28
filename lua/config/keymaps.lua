@@ -39,8 +39,12 @@ vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Go to implementa
 vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover docs" })
 
 -- lsp format
-vim.keymap.set("n", "<leader>f", function()
-  require("conform").format()
+vim.keymap.set({ "n", "v" }, "<leader>f", function()
+  require("conform").format({
+    lsp_fallback = true,  -- Falls back to the LSP (lua_ls) if stylua isn't available
+    async = false,        -- Synchronous formatting
+    timeout_ms = 1000,    -- Give it a second to format
+  })
 end, { desc = "Format buffer" })
 
 vim.keymap.set("n", "<leader>ts", ":%s/\\s\\+$//e<CR>", { desc = "Remove trailing spaces" })
