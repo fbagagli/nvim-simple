@@ -15,7 +15,7 @@ return {
         "clangd",
         "bashls",
       },
-      automatic_enable = true,
+      automatic_enable = { exclude = { "stylua" } }, -- Conform runs StyLua as a formatter.
     })
 
     require("mason-tool-installer").setup({

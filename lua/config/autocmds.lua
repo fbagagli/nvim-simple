@@ -104,3 +104,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 --     log("SUCCESS: Client spawned with ID: " .. tostring(client_id) .. ". Verify via :LspLog")
 --   end,
 -- })
+
+-- Neovim ships both parsers, but these filetypes use Vim syntax by default.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "c", "vim" },
+  callback = function()
+    vim.treesitter.start()
+  end,
+})

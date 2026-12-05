@@ -1,17 +1,5 @@
 -- ~/.config/nvim/lua/user/lsp/lua_ls.lua
 return {
-  cmd = { "lua_ls" },
-  filetypes = { "lua" },
-  root_dir = require("lspconfig.util").root_pattern(
-    ".luarc.json",
-    ".luarc.jsonc",
-    ".luacheckrc",
-    ".stylua.toml",
-    "stylua.toml",
-    "selene.toml",
-    "selene.yml",
-    ".git"
-  ),
   -- This is the Neovim 0.11+ equivalent of nvim-lspconfig's on_init
   on_new_config = function(new_config, new_dir)
     -- Only patch settings if the config isn't already customized
